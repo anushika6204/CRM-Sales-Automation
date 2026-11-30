@@ -24,16 +24,12 @@ python -m pip install -r apps/intelligence/requirements.txt
 npm --prefix apps/web run dev
 ```
 
-Open http://localhost:3000.
 
 ### Run the business API
 
 ```powershell
 npm --prefix apps/api run dev
 ```
-
-API: http://localhost:4000
-Health: http://localhost:4000/health/live
 
 ### Run the intelligence service
 
@@ -42,7 +38,7 @@ cd apps/intelligence
 python -m uvicorn main:app --reload --port 8000
 ```
 
-API documentation: http://localhost:8000/docs
+API documentation
 
 ### Run the full stack
 
