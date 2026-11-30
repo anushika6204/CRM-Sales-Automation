@@ -1,0 +1,11 @@
+{
+  "name": "clientsphere-worker",
+  "private": true,
+  "scripts": {
+    "start": "node worker.js"
+  },
+  "dependencies": {
+    "bullmq": "^5",
+    "ioredis": "^5"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "clientsphere",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "test": "npm --prefix apps/api test && python -m pytest apps/intelligence/test_main.py"
+  }
+}

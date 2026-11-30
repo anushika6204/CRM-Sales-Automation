@@ -1,0 +1,10 @@
+{
+  "info": {"name":"ClientSphere API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item":[
+    {"name":"Liveness","request":{"method":"GET","url":"{{baseUrl}}/health/live"}},
+    {"name":"List leads","request":{"method":"GET","url":"{{baseUrl}}/api/v1/leads?page=1&limit=20"}},
+    {"name":"Create lead","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Example Lead\",\"email\":\"lead@example.test\",\"status\":\"new\"}"},"url":"{{baseUrl}}/api/v1/leads"}},
+    {"name":"Lead capture webhook","request":{"method":"POST","header":[{"key":"Idempotency-Key","value":"demo-event-001"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Captured Lead\",\"email\":\"captured@example.test\"}"},"url":"{{baseUrl}}/api/v1/webhooks/lead-capture"}}
+  ],
+  "variable":[{"key":"baseUrl","value":"http://localhost:4000"}]
+}

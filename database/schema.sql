@@ -1,0 +1,14 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE organizations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL);
+CREATE TABLE users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL, email text UNIQUE NOT NULL, role text NOT NULL);
+CREATE TABLE companies (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL, domain text);
+CREATE TABLE contacts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL, email text NOT NULL);
+CREATE TABLE contact_companies (contact_id uuid REFERENCES contacts(id) ON DELETE CASCADE, company_id uuid REFERENCES companies(id) ON DELETE CASCADE, role text, PRIMARY KEY(contact_id, company_id));
+CREATE TABLE pipelines (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), name text NOT NULL);
+CREATE TABLE opportunities (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), pipeline_id uuid REFERENCES pipelines(id), name text NOT NULL, value numeric(12,2) NOT NULL CHECK(value >= 0), stage text NOT NULL, owner_id uuid REFERENCES users(id), updated_at timestamptz NOT NULL DEFAULT now(), version integer NOT NULL DEFAULT 1);
+CREATE TABLE opportunity_team (opportunity_id uuid REFERENCES opportunities(id) ON DELETE CASCADE, user_id uuid REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(opportunity_id, user_id));
+CREATE TABLE activities (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), record_type text NOT NULL, record_id uuid NOT NULL, type text NOT NULL, subject text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE audit_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), organization_id uuid NOT NULL REFERENCES organizations(id), actor_id uuid REFERENCES users(id), action text NOT NULL, entity_type text NOT NULL, entity_id text NOT NULL, metadata jsonb NOT NULL DEFAULT '{}'::jsonb, created_at timestamptz NOT NULL DEFAULT now());
+CREATE UNIQUE INDEX uq_companies_domain_org ON companies(organization_id, lower(domain)) WHERE domain IS NOT NULL;
+CREATE INDEX idx_opportunities_org_stage ON opportunities(organization_id, stage);
+CREATE INDEX idx_audit_entity ON audit_events(entity_type, entity_id);
